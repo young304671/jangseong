@@ -30,7 +30,7 @@ export const wallStory = {
   summary: '벽에 걸린 글귀와 두 손도장, 그리고 아들과 직원이 정비 교육을 다녀온 이야기입니다.',
   thumbnail_url: '/board-images/wall-story/cover-focused.webp',
   published_at: '2026-11-09T17:40:00+09:00',
-  images: ['/board-images/wall-story/1001.webp', '/board-images/wall-story/1008.webp'],
+  images: ['/images/education/kim-seongmin-training-2026-named.webp', '/images/education/kim-hoyun-training-2026-named.webp'],
   content: [
     '장성카센터 벽에는 오래전 메모해 둔 글귀가 작품이 되어 걸려 있습니다.',
     '“자동차는 지상 최고의 유행상품이다. 그 유행에 맞추어 공부를 지속해야 한다.”',
