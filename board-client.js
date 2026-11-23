@@ -1,3 +1,4 @@
+import { k5LpgFilterCase } from './k5-lpg-filter-case.js';
 import { winterInspectionNews, wallStory, withLocalNews } from './winter-inspection-news.js';
 import { k5CoolantCase } from './k5-coolant-case.js';
 import { k5BrakeCase } from './k5-brake-case.js';
@@ -13,6 +14,7 @@ export async function getBoardData(route) {
   if (route.category === 'automotive-care' && route.slug === transmissionCareArticle.slug) return { post: transmissionCareArticle };
   if (route.category === 'news' && route.slug === wallStory.slug) return { post: wallStory };
   if (route.category === 'news' && route.slug === winterInspectionNews.slug) return { post: winterInspectionNews };
+  if (route.category === 'repair-case' && route.slug === k5LpgFilterCase.slug) return { post: k5LpgFilterCase };
   if (route.category === 'repair-case' && route.slug === k5CoolantCase.slug) return { post: k5CoolantCase };
   if (route.category === 'repair-case' && route.slug === k5BrakeCase.slug) return { post: k5BrakeCase };
   if (route.category === 'repair-case' && route.slug === konaBatteryCase.slug) return { post: konaBatteryCase };
