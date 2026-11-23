@@ -57,7 +57,24 @@ export const alignmentCareArticle = {
   thumbnail_url: '/board-images/alignment-care.webp',
 };
 
-export const linkedCareArticles = [...tireCareArticles, transmissionCareArticle, alignmentCareArticle];
+export const lpgCareArticle = {
+  category: 'automotive-care', slug: 'lpg-fuel-filter',
+  title: 'LPG 차량 연료필터, 두 종류의 역할을 알아보세요',
+  summary: '충전이 오래 걸리거나 출력이 떨어질 때, LPG 충전구 필터와 연료탱크 쪽 필터를 구분해 살펴봅니다.',
+  content: [
+    '## LPG 연료필터는 역할이 다릅니다',
+    '충전구 필터는 충전할 때 들어오는 LPG의 이물질을 걸러주고, 연료탱크 쪽 필터는 저장된 연료가 엔진으로 공급되는 과정에서 이물질을 걸러줍니다. 차량 구조에 따라 적용되는 필터를 확인합니다.',
+    '## 평소와 다른 증상이 있다면',
+    '충전 시간이 길어지거나 가속 불량, 출력 저하, 시동 불량이 생기면 점검이 필요할 수 있습니다. 비슷한 증상은 다른 원인으로도 나타나므로 필터 문제로 단정하지 않고 원인을 확인합니다.',
+    '## 교체 기준은 차량에 맞춰 확인합니다',
+    '필터마다 항상 같은 교체 주기를 적용하지 않습니다. 차종과 연식, 정비 기준, 필터 상태를 확인해 교체 여부를 안내합니다. LPG 연료계통은 전문적인 장비와 정비 절차에 따라 작업합니다.',
+    '## 방문할 때 알려주세요',
+    '차종과 연식, 주행거리, 최근 필터 교체 이력과 증상이 나타나는 상황을 알려주시면 점검에 도움이 됩니다.',
+  ].join('\n\n'),
+  thumbnail_url: '/images/blog/lpg-fuel-filter/cover.webp',
+};
+
+export const linkedCareArticles = [...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
 
 export function withLocalCareArticles(posts = []) {
   const managedPosts = posts.filter(p => p.slug !== airconArticle.slug && !linkedCareArticles.some(article => article.slug === p.slug));

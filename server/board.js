@@ -3,7 +3,7 @@ import { k5CoolantCase } from '../k5-coolant-case.js';
 import { k5BrakeCase } from '../k5-brake-case.js';
 import { tireValveCase } from '../tire-valve-case.js';
 import { konaBatteryCase, withLocalRepairCases } from '../kona-battery-case.js';
-import { airconArticle, transmissionCareArticle, alignmentCareArticle } from '../local-care-articles.js';
+import { airconArticle, transmissionCareArticle, alignmentCareArticle, lpgCareArticle } from '../local-care-articles.js';
 import { categories, escapeHtml, safeImage, postUrl } from '../board-shared.js';
 export const SITE_URL = 'https://www.jangseongcar.com';
 export async function publicQuery(table, params, range) {
@@ -17,6 +17,7 @@ export async function publicQuery(table, params, range) {
   return response.json();
 }
 export async function serverBoardData(route) {
+  if (route.category === 'automotive-care' && route.slug === lpgCareArticle.slug) return { post: lpgCareArticle };
   if (route.category === 'automotive-care' && route.slug === alignmentCareArticle.slug) return { post: alignmentCareArticle };
   if (route.category === 'automotive-care' && route.slug === transmissionCareArticle.slug) return { post: transmissionCareArticle };
   if (route.faq) return { faq: await publicQuery('faq', { order: 'display_order.asc,created_at.asc' }) };

@@ -12,3 +12,5 @@
   object-fit: cover;
   object-view-box: inset(0 0 0 6%);
 }
+
+.board-card>a[href="/car-care/lpg-fuel-filter/"]>img{object-fit:contain;background:#071e3b}.board-cover[src="/images/blog/lpg-fuel-filter/cover.webp"]{width:min(100%,640px);height:auto;max-height:none;margin-inline:auto}
