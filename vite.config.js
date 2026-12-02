@@ -16,6 +16,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        winterCarCheck: resolve(import.meta.dirname, 'blog/winter-car-check/index.html'),
         boardCare: resolve(import.meta.dirname, 'car-care/index.html'),
         boardRepairs: resolve(import.meta.dirname, 'repair-cases/index.html'),
         boardNews: resolve(import.meta.dirname, 'news/index.html'),

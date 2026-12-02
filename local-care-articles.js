@@ -1,3 +1,12 @@
+export const winterCarCheckArticle = {
+  "category": "automotive-care",
+  "slug": "winter-car-check",
+  "title": "추워지는 날씨, 내 자동차는 괜찮을까요? 겨울철 차량 점검 4가지",
+  "summary": "배터리·타이어·냉각수·와이퍼와 오일류, 겨울철 미리 확인하면 좋은 점검 항목을 안내합니다.",
+  "thumbnail_url": "/board-images/winter-car-check.webp",
+  "content": "## 추운 아침, 시동과 타이어 상태부터\n\n시동이 평소보다 힘겹거나 공기압 경고등이 켜진다면 배터리 성능과 타이어 공기압을 확인해 보세요. 타이어 마모와 손상도 함께 살펴봅니다.\n\n## 냉각수와 시야 확보도 확인하세요\n\n엔진이 충분히 식었을 때 냉각수 보조탱크 수위를 확인하세요. 와이퍼가 잘 닦이는지, 워셔액이 겨울철 기온에 적합한지도 살펴보면 좋습니다.\n\n## 필요한 점검부터 안내합니다\n\n차종과 최근 정비 이력, 불편한 증상을 알려주세요. 겨울이라는 이유로 모든 부품이나 오일을 교환하기보다 차량 상태와 제조사 기준에 맞춰 관리합니다."
+};
+
 // Repository articles also appear in the managed car-care list without duplicating bodies.
 export const airconArticle = {
   category: 'automotive-care', slug: 'aircon-check',
@@ -74,12 +83,12 @@ export const lpgCareArticle = {
   thumbnail_url: '/images/blog/lpg-fuel-filter/cover.webp',
 };
 
-export const linkedCareArticles = [...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
+export const linkedCareArticles = [winterCarCheckArticle, ...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
 
 export function withLocalCareArticles(posts = []) {
   const managedPosts = posts.filter(p => p.slug !== airconArticle.slug && !linkedCareArticles.some(article => article.slug === p.slug));
   const pressureIndex = managedPosts.findIndex(p => p.slug === 'tire-pressure');
   const insertAt = pressureIndex === -1 ? managedPosts.length : pressureIndex + 1;
   managedPosts.splice(insertAt, 0, ...linkedCareArticles);
-  return [airconArticle, ...managedPosts];
+  return [winterCarCheckArticle, airconArticle, ...managedPosts.filter(post => post.slug !== winterCarCheckArticle.slug)];
 }
