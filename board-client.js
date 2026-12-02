@@ -1,3 +1,4 @@
+import { hybrid12vCareArticle } from './local-care-articles.js';
 import { winterCarCheckArticle } from './local-care-articles.js';
 import { k5LpgFilterCase } from './k5-lpg-filter-case.js';
 import { winterInspectionNews, wallStory, withLocalNews } from './winter-inspection-news.js';
@@ -10,6 +11,7 @@ import { createClient } from '@supabase/supabase-js';
 import { categories, postCards, faqHtml, postUrl, safeImage } from './board-shared.js';
 export const supabase = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) : null;
 export async function getBoardData(route) {
+  if (route.category === 'automotive-care' && route.slug === hybrid12vCareArticle.slug) return { post: hybrid12vCareArticle };
   if (route.category === 'automotive-care' && route.slug === winterCarCheckArticle.slug) return { post: winterCarCheckArticle };
   if (route.category === 'automotive-care' && route.slug === lpgCareArticle.slug) return { post: lpgCareArticle };
   if (route.category === 'automotive-care' && route.slug === alignmentCareArticle.slug) return { post: alignmentCareArticle };

@@ -1,3 +1,4 @@
+import { hybrid12vCareArticle } from '../local-care-articles.js';
 import { winterCarCheckArticle } from '../local-care-articles.js';
 import { k5LpgFilterCase } from '../k5-lpg-filter-case.js';
 import { winterInspectionNews, wallStory, withLocalNews } from '../winter-inspection-news.js';
@@ -19,6 +20,7 @@ export async function publicQuery(table, params, range) {
   return response.json();
 }
 export async function serverBoardData(route) {
+  if (route.category === 'automotive-care' && route.slug === hybrid12vCareArticle.slug) return { post: hybrid12vCareArticle };
   if (route.category === 'automotive-care' && route.slug === winterCarCheckArticle.slug) return { post: winterCarCheckArticle };
   if (route.category === 'automotive-care' && route.slug === lpgCareArticle.slug) return { post: lpgCareArticle };
   if (route.category === 'automotive-care' && route.slug === alignmentCareArticle.slug) return { post: alignmentCareArticle };
