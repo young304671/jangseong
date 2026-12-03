@@ -1,3 +1,4 @@
+import { emissionsNews } from './emissions-news.js';
 export const winterInspectionNews = {
   category: 'news',
   slug: 'seasonal-inspection',
@@ -55,5 +56,5 @@ export function withLocalNews(posts) {
     .map(post => post.slug === winterInspectionNews.slug ? winterInspectionNews : post);
   if (!existing) updated.push(winterInspectionNews);
   updated.splice(1, 0, wallStory);
-  return updated;
+  return [emissionsNews, ...updated.filter(post => post.slug !== emissionsNews.slug)];
 }

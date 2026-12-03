@@ -1,3 +1,4 @@
+import { emissionsNews } from './emissions-news.js';
 import { avanteHybridCase } from './avante-hybrid-case.js';
 import { hybrid12vCareArticle } from './local-care-articles.js';
 import { winterCarCheckArticle } from './local-care-articles.js';
@@ -18,6 +19,7 @@ export async function getBoardData(route) {
   if (route.category === 'automotive-care' && route.slug === alignmentCareArticle.slug) return { post: alignmentCareArticle };
   if (route.category === 'automotive-care' && route.slug === transmissionCareArticle.slug) return { post: transmissionCareArticle };
   if (route.category === 'news' && route.slug === wallStory.slug) return { post: wallStory };
+  if (route.category === 'news' && route.slug === emissionsNews.slug) return { post: emissionsNews };
   if (route.category === 'news' && route.slug === winterInspectionNews.slug) return { post: winterInspectionNews };
   if (route.category === 'repair-case' && route.slug === avanteHybridCase.slug) return { post: avanteHybridCase };
   if (route.category === 'repair-case' && route.slug === k5LpgFilterCase.slug) return { post: k5LpgFilterCase };
