@@ -16,6 +16,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        dieselEmissions: resolve(import.meta.dirname, 'blog/diesel-emissions/index.html'),
         hybrid12vBattery: resolve(import.meta.dirname, 'blog/hybrid-12v-battery/index.html'),
         winterCarCheck: resolve(import.meta.dirname, 'blog/winter-car-check/index.html'),
         boardCare: resolve(import.meta.dirname, 'car-care/index.html'),
