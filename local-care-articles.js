@@ -1,3 +1,12 @@
+export const instrumentClusterCareArticle = {
+  "category": "automotive-care",
+  "slug": "instrument-cluster-replacement",
+  "title": "계기판 고장, 교체만 하면 될까요? 교체 전 확인사항과 준비 서류",
+  "summary": "주행거리계 고장으로 계기판을 교체할 때, 사전에 확인할 절차와 준비 서류를 간단히 안내합니다.",
+  "thumbnail_url": "/board-images/instrument-cluster-care.webp",
+  "content": "## 화면이 나오지 않는다면 먼저 점검하세요\n\n계기판 자체의 고장인지 전원이나 배선 문제인지 먼저 확인해야 합니다. 속도와 경고등 등 운전에 필요한 정보를 볼 수 없다면 정비소에 점검과 차량 이동 방법을 문의해 주세요.\n\n## 주행거리 변경이 수반된다면 교체 전 확인하세요\n\n주행거리계 고장이나 주행거리계 일체형 계기판 교체로 표시 주행거리가 변경되는 경우에는 사전 확인 절차가 필요합니다. 교체 전에 자동차검사소에 고장확인서 발급 절차와 준비물을 확인해 주세요.\n\n## 교체 후 서류도 챙겨 주세요\n\n주행거리계 고장확인서, 계기판 교체 수리내역서, 자동차등록증 앞면과 뒷면을 준비합니다. 제주 지역 안내에 따른 수리내역서의 주행거리는 중고 계기판은 교체한 계기판의 표시 거리, 신품은 0km로 기록합니다. 실제 누적 주행거리가 없어지는 것은 아니므로 교체 전후 기록을 보관해 주세요.\n\n## 자세한 절차는 블로그에서 확인하세요\n\n고장확인서 발급부터 교체 후 서류 제출까지의 순서와 담당 기관 문의처를 블로그에 정리했습니다. 방문 전에는 해당 기관에 제출 방법과 추가 서류를 확인해 주세요."
+};
+
 export const hybrid12vCareArticle = {
   "category": "automotive-care",
   "slug": "hybrid-12v-battery",
@@ -92,12 +101,12 @@ export const lpgCareArticle = {
   thumbnail_url: '/images/blog/lpg-fuel-filter/cover.webp',
 };
 
-export const linkedCareArticles = [hybrid12vCareArticle, winterCarCheckArticle, ...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
+export const linkedCareArticles = [instrumentClusterCareArticle, hybrid12vCareArticle, winterCarCheckArticle, ...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
 
 export function withLocalCareArticles(posts = []) {
   const managedPosts = posts.filter(p => p.slug !== airconArticle.slug && !linkedCareArticles.some(article => article.slug === p.slug));
   const pressureIndex = managedPosts.findIndex(p => p.slug === 'tire-pressure');
   const insertAt = pressureIndex === -1 ? managedPosts.length : pressureIndex + 1;
   managedPosts.splice(insertAt, 0, ...linkedCareArticles);
-  return [hybrid12vCareArticle, winterCarCheckArticle, airconArticle, ...managedPosts.filter(post => ![hybrid12vCareArticle.slug, winterCarCheckArticle.slug].includes(post.slug))];
+  return [instrumentClusterCareArticle, hybrid12vCareArticle, winterCarCheckArticle, airconArticle, ...managedPosts.filter(post => ![instrumentClusterCareArticle.slug, hybrid12vCareArticle.slug, winterCarCheckArticle.slug].includes(post.slug))];
 }

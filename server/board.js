@@ -1,3 +1,4 @@
+import { instrumentClusterCareArticle } from '../local-care-articles.js';
 import { emissionsNews } from '../emissions-news.js';
 import { avanteHybridCase } from '../avante-hybrid-case.js';
 import { hybrid12vCareArticle } from '../local-care-articles.js';
@@ -22,6 +23,7 @@ export async function publicQuery(table, params, range) {
   return response.json();
 }
 export async function serverBoardData(route) {
+  if (route.category === 'automotive-care' && route.slug === instrumentClusterCareArticle.slug) return { post: instrumentClusterCareArticle };
   if (route.category === 'automotive-care' && route.slug === hybrid12vCareArticle.slug) return { post: hybrid12vCareArticle };
   if (route.category === 'automotive-care' && route.slug === winterCarCheckArticle.slug) return { post: winterCarCheckArticle };
   if (route.category === 'automotive-care' && route.slug === lpgCareArticle.slug) return { post: lpgCareArticle };

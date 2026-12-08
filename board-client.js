@@ -1,3 +1,4 @@
+import { instrumentClusterCareArticle } from './local-care-articles.js';
 import { emissionsNews } from './emissions-news.js';
 import { avanteHybridCase } from './avante-hybrid-case.js';
 import { hybrid12vCareArticle } from './local-care-articles.js';
@@ -13,6 +14,7 @@ import { createClient } from '@supabase/supabase-js';
 import { categories, postCards, faqHtml, postUrl, safeImage } from './board-shared.js';
 export const supabase = import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ? createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) : null;
 export async function getBoardData(route) {
+  if (route.category === 'automotive-care' && route.slug === instrumentClusterCareArticle.slug) return { post: instrumentClusterCareArticle };
   if (route.category === 'automotive-care' && route.slug === hybrid12vCareArticle.slug) return { post: hybrid12vCareArticle };
   if (route.category === 'automotive-care' && route.slug === winterCarCheckArticle.slug) return { post: winterCarCheckArticle };
   if (route.category === 'automotive-care' && route.slug === lpgCareArticle.slug) return { post: lpgCareArticle };
