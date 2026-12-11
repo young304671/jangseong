@@ -15,7 +15,7 @@ import { getBoardData, initSearch, initHomeBoards, updateBoardMeta } from './boa
 import { adminShell, initAdmin } from './board-admin.js';
 import './style.css';
 import blogListSource from './blog/index.html?raw';
-import { initBlogCategories } from './blog-categories.js';
+import { initBlogCategories, serviceBlogTopics } from './blog-categories.js';
 import transmissionExchangeSource from './blog/transmission-oil-exchange/index.html?raw';
 import winterCoolantSource from './blog/winter-coolant/index.html?raw';
 import brakePadDiscSource from './blog/brake-pad-disc-replacement/index.html?raw';
@@ -84,21 +84,12 @@ const serviceIllustration=(id)=>{
 };
 const serviceCards=(items)=>`<div class="service-grid home-service-grid">${items.map(s=>`<article><div class="service-icon" aria-hidden="true">${serviceIllustration(s[0])}</div><p class="num">${String(serviceCatalog.indexOf(s)+1).padStart(2,"0")}</p><h3>${s[1]}</h3><p class="service-description">${s[2]}</p><a href="/services/#${s[0]}" aria-label="${s[1]} 자세히 보기">자세히 보기 →</a></article>`).join('')}</div>`;
 const serviceOverview=()=>serviceGroups.map(group=>`<div class="service-group" aria-labelledby="${group.id}-title"><div class="service-group-heading"><h2 id="${group.id}-title">${group.title}</h2><p>${group.description}</p></div>${serviceCards(group.services)}</div>`).join('');
-const serviceRelatedPosts = {
-  emissions: { title: '매연·배출가스 관련 글', html: '<p>경유차 매연 검사 불합격 후 진행 절차와 장성카센터의 전문정비 업무범위, 확인검사·결과표 발급 안내를 확인하세요.</p><a href="/blog/diesel-emissions/">매연 검사 불합격·전문정비 안내 자세히 보기 →</a><p><a href="/news/diesel-emissions-service/">전문정비 업무 안내 소식 보기 →</a></p>' },
-  'wheel-alignment': { title: '휠 얼라인먼트 관련 글', html: '<p>차량 쏠림과 타이어 편마모, 바퀴 정렬 점검 방법을 알아보세요.</p><a href="/car-care/wheel-alignment/">휠 얼라인먼트 점검 안내 →</a><p><a href="/blog/wheel-alignment/">휠 얼라인먼트 관련 글 보기 →</a></p>' },
-  'electric-vehicle': { title: '전기차·하이브리드 관련 글', html: '<p>감속기의 역할과 관리 방법, 하이브리드 배터리 점검 등 관련 정보를 한곳에서 확인하세요.</p><a class="btn outline" href="/blog/?category=ev-hybrid">관련 글 보기 →</a>' },
-  lpg: { title: 'LPG 차량관리 관련 글', html: '<p>충전구 필터와 연료탱크 쪽 연료필터의 역할, 점검이 필요한 신호를 알아보세요.</p><a href="/car-care/lpg-fuel-filter/">LPG 차량관리 알아보기 →</a><p><a href="/blog/lpg-fuel-filter/">LPG 연료필터 관련 글 보기 →</a></p>' },
-  'transmission-oil': { title: '미션오일 관련 글', html: '<p>순환식 미션오일 교환 7단계와 차량별 교환주기를 알아보세요.</p><a href="/blog/transmission-oil-exchange/">미션오일 교환 관련 글 보기 →</a>' },
-  oil: { title: '엔진오일 관련 글', html: '<p>교환 시기와 기본점검 내용을 확인해 보세요.</p><a href="/blog/engine-oil-change-interval/">엔진오일 교환 시기 알아보기 →</a><p><a href="/blog/engine-oil-basic-check/">엔진오일과 기본점검 알아보기 →</a></p>' },
-  brake: { title: '브레이크 관련 글', html: '<p>제동할 때 긁는 소리와 핸들 떨림이 있었던 차량의 실제 작업을 살펴보세요.</p><a href="/blog/brake-pad-disc-replacement/">브레이크 관련 글보기 →</a>' },
-  battery: { title: '배터리 관련 글', html: '<p>시동이 걸려도 배터리 상태를 점검해야 할까요?</p><a href="/blog/battery-check/">배터리 관련 글 보기 →</a><p><a href="/repair-cases/avante-hybrid-12v-battery/">하이브리드 12V 보조배터리 교체 사례 →</a></p>' },
-  aircon: { title: '에어컨 관련 글', html: '<p>겨울철 에어컨 사용과 점검 방법을 알아보세요.</p><a href="/blog/aircon-check/">에어컨 관련 글 보기 →</a>' },
-  tire: { title: '타이어 관련 글', html: '<p>타이어 홈과 균열, 공기압을 함께 확인해 보세요.</p><a href="/blog/tire-cracks/">타이어 관련 글 보기 →</a><p><a href="/blog/tire-replacement/">타이어 교체 시기 →</a></p><p><a href="/blog/tire-winter-pressure/">겨울철 공기압 경고등 →</a></p><p><a href="/car-care/tire-pressure/">타이어 공기압 안내 →</a></p>' },
-  basic: { title: '소모품 점검 관련 글', html: '<p>냉각수가 부족할 때 주의할 점과 순환식 교환 과정을 알아보세요.</p><a href="/blog/winter-coolant/">냉각수 점검·교환 관련 글 보기 →</a><p><a href="/blog/engine-oil-basic-check/">기본점검 관련 글 보기 →</a></p>' }
-};
+const serviceRelatedPosts = Object.fromEntries(Object.entries(serviceBlogTopics).map(([id, [title, description]]) => [id, {
+  title,
+  html: `<p>${description}</p><a class="btn outline" href="/blog/?service=${id}">관련 글 보기 →</a>`
+}]));
 const serviceDetail=(s,i)=>{
-  const related = serviceRelatedPosts[s[0]] || { title: '관련 글', html: '<p>이 정비에 관한 글을 준비하고 있습니다.</p><a href="/blog/">다른 자동차관리 글 보기 →</a>' };
+  const related = serviceRelatedPosts[s[0]] || { title: '관련 글', html: '<p>차량 관리와 점검 정보를 확인하세요.</p><a class="btn outline" href="/blog/">관련 글 보기 →</a>' };
   return `<article id="${s[0]}"><div class="detail-title"><span>${String(i+1).padStart(2,"0")}</span><div><p class="eyebrow">SERVICE</p><h2>${s[1]}</h2><p>${s[2]}</p></div></div><div class="detail-grid"><div><h3>이런 증상이 있을 때</h3><p>${s[3]}</p></div><div><h3>주요 점검 항목</h3><p>${s[4]}</p></div><div><h3>정비 진행 방식</h3><p>증상을 듣고 차량을 점검한 뒤 결과와 작업 필요성을 설명합니다. 동의한 작업만 진행합니다.</p></div><div><h3>${related.title}</h3>${related.html}</div></div>${s[0] === 'electric-vehicle' ? '<div class="ev-maintenance-topics" aria-labelledby="ev-maintenance-title"><h3 id="ev-maintenance-title">차량별 점검·정비 안내</h3><div class="detail-grid ev-maintenance-grid"><div id="ev-reduction-oil"><h3>전기차 감속기오일</h3><p>차종별 제조사 기준과 차량 상태를 확인하고, 적합한 규격의 감속기오일로 교환합니다. 교환 시기와 작업 가능 여부는 차종에 따라 안내합니다.</p></div><div><h3>하이브리드 차량 점검</h3><p>엔진오일과 냉각계통 등 관리 항목을 확인합니다. 12V 보조배터리의 반복 방전이나 경고등, 출력 저하가 있다면 증상을 듣고 점검 결과에 따라 필요한 정비와 작업 가능 여부를 안내합니다.</p></div></div></div>' : ''}${button(`${s[1]} 문의하기`,'/contact/#booking','outline')}</article>`;
 };
 const process=()=>`<div class="process">${[['01','상담','증상과 요구사항 청취'],['02','점검','정밀 점검 및 진단'],['03','안내','결과와 견적 설명'],['04','정비','동의 후 작업 진행'],['05','출고','최종 점검과 관리 안내']].map(x=>`<div><b>${x[0]}</b><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>`;
