@@ -16,6 +16,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        evReducer: resolve(import.meta.dirname, 'blog/ev-reducer/index.html'),
         instrumentCluster: resolve(import.meta.dirname, 'blog/instrument-cluster-replacement/index.html'),
         dieselEmissions: resolve(import.meta.dirname, 'blog/diesel-emissions/index.html'),
         hybrid12vBattery: resolve(import.meta.dirname, 'blog/hybrid-12v-battery/index.html'),
