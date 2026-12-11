@@ -61,5 +61,7 @@ export function initBlogCategories() {
     const button = event.target.closest('button[data-category]');
     if (button) select(button.dataset.category, button.querySelector('span').textContent);
   });
-  select('all', '전체보기');
+  const requested = new URLSearchParams(window.location.search).get('category');
+  const initial = [...menu.querySelectorAll('button[data-category]')].find(button => button.dataset.category === requested);
+  select(initial ? requested : 'all', initial ? initial.querySelector('span').textContent : '전체보기');
 }
