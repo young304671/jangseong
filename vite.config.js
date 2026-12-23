@@ -16,6 +16,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        engineOilLevel: resolve(import.meta.dirname, 'blog/engine-oil-level-dipstick/index.html'),
         engineOilTypes: resolve(import.meta.dirname, 'blog/engine-oil-types-viscosity/index.html'),
         evReducer: resolve(import.meta.dirname, 'blog/ev-reducer/index.html'),
         instrumentCluster: resolve(import.meta.dirname, 'blog/instrument-cluster-replacement/index.html'),
