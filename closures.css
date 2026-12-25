@@ -1,0 +1,52 @@
+.closure-notices[hidden]{display:none}
+.closure-notices{background:#fff5e9;border-bottom:1px solid #edcfa6;color:var(--navy);padding:16px max(20px,calc((100% - 1200px)/2));overflow-wrap:anywhere}
+.closure-notice-item{display:flex;gap:20px;align-items:center}
+.closure-notice-item+.closure-notice-item{margin-top:12px;padding-top:12px;border-top:1px solid #edcfa6}
+.closure-notice-item>strong{flex-shrink:0;background:var(--navy);color:#fff;border-radius:4px;padding:6px 12px;font-size:15px}
+.closure-notice-item p{margin:0;line-height:1.8;font-size:17px;font-weight:500;white-space:normal}
+.closure-notice-item .closure-emphasis{font-weight:800;color:#923600}
+.closure-booking-notices{padding:18px;border:1px solid #edcfa6;border-radius:5px;margin-bottom:22px}
+.closure-booking-notices .closure-notice-item{align-items:flex-start;flex-direction:column;gap:8px}
+.closure-date-field{grid-column:1/-1;min-width:0;width:100%}
+.closure-date-field>label{min-width:0}
+.closure-date-picker{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:16px;width:100%;background:#fff;color:var(--navy)}
+.closure-calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:12px}
+.closure-calendar-head strong{font-size:20px}
+.closure-calendar-head button{font:inherit;font-size:26px;min-width:48px;min-height:48px;padding:0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.closure-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.closure-calendar-grid>*{text-align:center;min-width:0}
+.calendar-weekday{font-size:15px;padding:8px 0;color:var(--muted)}
+.closure-calendar-grid button{border:1px solid transparent;border-radius:6px;background:var(--pale);min-height:60px;padding:6px 0;color:var(--navy);font:inherit;font-size:18px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.closure-calendar-grid button:enabled:hover{background:#e4edf6;border-color:#a9bfd5}
+.closure-calendar-grid button:disabled{cursor:not-allowed;opacity:.65}
+.closure-calendar-grid .calendar-closed{background:#f9e6e0;color:#9b341d;text-decoration:line-through;opacity:1}
+.calendar-closed small{display:block;font-size:11px;line-height:1.2;text-decoration:none}
+.closure-calendar-grid button[aria-pressed=true],.closure-calendar-grid button[aria-pressed=true]:hover{background:var(--navy);border-color:var(--navy);color:white}
+.closure-date-status{font-size:14px!important;line-height:1.6;margin:12px 0 0;color:var(--muted)}
+.closure-date-picker button:focus-visible{outline:3px solid var(--orange);outline-offset:1px}
+.closure-admin-dates{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.closure-admin-message{white-space:pre-wrap;overflow-wrap:anywhere}
+.closure-editor textarea{min-height:120px}
+.closure-admin-status{font-size:14px;color:var(--muted)}
+@media(max-width:680px){
+  .closure-notices{padding:14px 16px}
+  .closure-notice-item{align-items:flex-start;flex-direction:column;gap:8px}
+  .closure-notice-item p{font-size:16px}
+  .closure-admin-dates{grid-template-columns:1fr;gap:0}
+  .closure-date-picker{padding:8px}
+  .closure-calendar-head{gap:8px}
+  .closure-calendar-head strong{font-size:18px}
+  .closure-calendar-grid{gap:4px}
+  .closure-calendar-grid button{min-height:54px;font-size:16px}
+  .calendar-weekday{font-size:13px}
+}
+.closure-calendar-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:12px;font-weight:700}
+.closure-calendar-legend span{padding:4px 8px;border-radius:4px}
+.closure-calendar-grid .calendar-closed{text-decoration:none;opacity:1}
+.closure-calendar-grid .calendar-weekly,.closure-calendar-legend .holiday-kind-weekly{background:#edf0f4;color:#4e6075}
+.closure-calendar-grid .calendar-public,.closure-calendar-legend .holiday-kind-public{background:#fce7e7;color:#a22323}
+.closure-calendar-grid .calendar-custom,.closure-calendar-legend .holiday-kind-custom{background:#fff0d9;color:#8b4600}
+.closure-calendar-grid .calendar-closed small{font-size:11px;line-height:1.4;font-weight:700}
+.closure-rules{padding:20px;background:var(--pale);border-left:4px solid var(--navy);margin:28px 0}
+.closure-rules p{font-size:15px;line-height:1.8;margin:8px 0}
+.closure-rules a{font-size:14px;text-decoration:underline}

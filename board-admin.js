@@ -1,5 +1,6 @@
 import { supabase } from './board-client.js';
 import { categories, escapeHtml as esc, safeImage } from './board-shared.js';
+import { initClosureAdmin } from './closures-admin.js';
 
 const repairTemplate = '## 고객 증상\n\n## 점검 내용\n\n## 발견된 문제\n\n## 정비 내용\n\n## 정비 후 안내';
 const field = (label, name, value = '', extra = '') => `<label>${label}<input name="${name}" value="${esc(value)}" ${extra}></label>`;
@@ -33,11 +34,17 @@ export async function initAdmin() {
     await dashboard();
   }
   async function dashboard() {
-    root.innerHTML = `<div class="admin-actions"><button class="btn ${mode === 'posts' ? 'primary' : 'outline'}" id="admin-posts">게시물 관리</button><button class="btn ${mode === 'faq' ? 'primary' : 'outline'}" id="admin-faq">FAQ 관리</button><button class="btn outline" id="admin-logout">로그아웃</button></div><p class="admin-note">글과 이미지는 관리자만 등록할 수 있습니다. 이미지에는 차량번호와 고객 얼굴이 보이지 않도록 처리해 주세요. 공개 이미지 저장소이므로 비공개 개인정보는 업로드하지 마세요.</p><button class="btn primary" id="admin-new">${mode === 'posts' ? '새 게시물' : '새 FAQ'} 작성</button><p id="admin-msg" class="admin-msg" role="status" hidden></p><div class="admin-editor" id="admin-editor" hidden></div><div id="admin-list" aria-live="polite">목록을 불러오고 있습니다.</div>`;
+    root.innerHTML = `<div class="admin-actions"><button class="btn ${mode === 'posts' ? 'primary' : 'outline'}" id="admin-posts">게시물 관리</button><button class="btn ${mode === 'faq' ? 'primary' : 'outline'}" id="admin-faq">FAQ 관리</button><button class="btn ${mode === 'closures' ? 'primary' : 'outline'}" id="admin-closures">휴무일 관리</button><button class="btn outline" id="admin-logout">로그아웃</button></div><p class="admin-note">글과 이미지는 관리자만 등록할 수 있습니다. 이미지에는 차량번호와 고객 얼굴이 보이지 않도록 처리해 주세요. 공개 이미지 저장소이므로 비공개 개인정보는 업로드하지 마세요.</p><button class="btn primary" id="admin-new">${mode === 'posts' ? '새 게시물' : '새 FAQ'} 작성</button><p id="admin-msg" class="admin-msg" role="status" hidden></p><div class="admin-editor" id="admin-editor" hidden></div><div id="admin-list" aria-live="polite">목록을 불러오고 있습니다.</div>`;
+    document.getElementById('admin-closures').onclick = () => { if (!busy) { mode = 'closures'; dashboard(); } };
     document.getElementById('admin-posts').onclick = () => { if (!busy) { mode = 'posts'; dashboard(); } };
     document.getElementById('admin-faq').onclick = () => { if (!busy) { mode = 'faq'; dashboard(); } };
     document.getElementById('admin-logout').onclick = async () => { if (!busy) { const { error } = await supabase.auth.signOut(); if (error) return message('로그아웃하지 못했습니다. 다시 시도해 주세요.'); login(); } };
     document.getElementById('admin-new').onclick = () => { if (!busy) edit(); };
+    if (mode === 'closures') {
+      root.querySelector('.admin-note').hidden = true;
+      document.getElementById('admin-new').hidden = true;
+      return initClosureAdmin(document.getElementById('admin-list'), supabase, value => { busy = value; });
+    }
     await list();
   }
   async function list() {

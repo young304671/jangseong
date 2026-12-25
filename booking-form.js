@@ -1,6 +1,9 @@
 import { RETENTION_TEXT } from './booking-policy.js';
+import { initClosureCalendar } from './closures-client.js';
+import { validDate } from './closures-shared.js';
+import { dayClosures } from './holidays-shared.js';
 
-export function initBookingForm(form) {
+export function initBookingForm(form, closures) {
   if (!form) return;
   const message = form.querySelector('.form-msg');
   const button = form.querySelector('[type="submit"]');
@@ -10,6 +13,7 @@ export function initBookingForm(form) {
   let submitted = false;
   let pending = null;
   let config;
+  initClosureCalendar(form.elements.date, closures);
   const show = (text, state = 'error') => {
     message.textContent = text;
     message.className = `form-msg ${state}`;
@@ -36,6 +40,13 @@ export function initBookingForm(form) {
     form.setAttribute('aria-busy', 'true');
     try {
       await policyLoaded;
+      if (!pending) {
+        const state = await closures.refresh();
+        if (!state.available) { show('휴무일 정보를 확인하지 못해 접수하지 않았습니다. 잠시 후 다시 시도해 주세요.'); return; }
+        const date = form.elements.date.value;
+        if (validDate(date) && !closures.calendar(date.slice(0, 4)).published) { show('해당 연도 공휴일 일정이 아직 공식 발표되지 않았습니다. 확정된 연도의 방문일을 선택해 주세요.'); return; }
+        if (!validDate(date) || dayClosures(state.rows, date, closures.calendar(date.slice(0, 4))).length) { show('휴무일은 예약할 수 없습니다. 달력에서 다른 방문일을 선택해 주세요.'); return; }
+      }
       if (!config) {
         await loadPolicy();
         form.elements.agree.checked = false;
@@ -55,10 +66,11 @@ export function initBookingForm(form) {
       });
       const result = await response.json();
       if (!response.ok || result.ok !== true) {
-        if ([400, 403, 409, 413, 415].includes(response.status)) {
+        if ([400, 403, 409, 413, 415, 422].includes(response.status)) {
           pending = null;
           form.querySelectorAll('input, select, textarea').forEach(el => { el.disabled = false; });
         }
+        if (response.status === 422) await closures.refresh();
         show(result.message || '저장하지 못했습니다. 잠시 후 다시 접수해 주세요.');
         return;
       }

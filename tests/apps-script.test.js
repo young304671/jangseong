@@ -1,3 +1,4 @@
+import { bundledHolidayYear } from '../holidays-shared.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { saveWithAppsScript } from '../server/apps-script.js';
@@ -8,7 +9,7 @@ test('existing production environment supports the booking form without Sheets c
   let saved;
   const body = { ...ticket(env), policyVersion: policy(env).version, name: '테스트', phone: '01012345678', car: '아반떼', year: '', service: '엔진오일과 기본점검', date: '2026-10-01', symptom: '점검 문의', agree: true };
   const res = { setHeader() {}, status(code) { this.code = code; return this; }, json(value) { this.body = value; } };
-  await createHandler({ env, save: async data => { saved = data; } })({ method: 'POST', headers: { origin: 'https://www.jangseongcar.com', 'content-type': 'application/json' }, body }, res);
+  await createHandler({ readHolidays: async year => bundledHolidayYear(year), readClosures: async () => [], env, save: async data => { saved = data; } })({ method: 'POST', headers: { origin: 'https://www.jangseongcar.com', 'content-type': 'application/json' }, body }, res);
   assert.equal(res.code, 200);
   assert.equal(saved.requestId, body.requestId);
 });

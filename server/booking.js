@@ -1,5 +1,8 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { RETENTION_TEXT } from '../booking-policy.js';
+import { loadClosures } from './closures.js';
+import { dayClosures, bundledHolidayYear } from '../holidays-shared.js';
+import { readHolidayYear } from './holidays.js';
 
 export const HEADERS = ['접수일시', '이름', '연락처', '차종', '차량 연식', '문의할 정비', '희망 방문일', '차량 증상', '개인정보 동의', '처리 상태', '상담 메모'];
 export const SERVICES = ['엔진오일과 기본점검', '타이어 점검과 교체', '배터리 점검과 교체', '자동차 에어컨 점검', '브레이크와 하체 점검', '각종 소모품과 기본정비', '증상을 잘 모르겠어요'];
@@ -46,7 +49,7 @@ export function rowValues(data, now = new Date()) {
   const stamp = `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}:${parts.second}`;
   return [stamp, data.name, data.phone, data.car, data.year, data.service, data.date, data.symptom, '동의', '신규', ''];
 }
-export function createHandler({ save, env = process.env }) {
+export function createHandler({ save, env = process.env, readClosures = loadClosures, readHolidays = readHolidayYear }) {
   return async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -63,6 +66,15 @@ export function createHandler({ save, env = process.env }) {
       if (typeof body === 'string') { try { body = JSON.parse(body); } catch { throw new BookingError(400, '입력 내용을 확인해 주세요.'); } }
       const data = validate(body, currentPolicy);
       validateTicket(body, env);
+      let closures;
+      try { closures = await readClosures(env); }
+      catch { throw new BookingError(503, '휴무일 정보를 확인하지 못해 접수하지 않았습니다. 입력 내용을 유지했습니다. 잠시 후 다시 시도해 주세요.'); }
+      let calendar;
+      try { calendar = await readHolidays(Number(data.date.slice(0, 4))); }
+      catch { calendar = bundledHolidayYear(data.date.slice(0, 4)); }
+      if (!calendar.published) throw new BookingError(422, '해당 연도 공휴일 일정이 아직 공식 발표되지 않았습니다. 확정된 연도의 방문일을 선택해 주세요.');
+      const closed = dayClosures(closures, data.date, calendar);
+      if (closed.length) throw new BookingError(422, `${closed.map(item => `${item.label}: ${item.message}`).join(' / ')} 다른 방문일을 선택해 주세요.`);
       await save(data, env);
       return res.status(200).json({ ok: true, message: SUCCESS });
     } catch (error) {

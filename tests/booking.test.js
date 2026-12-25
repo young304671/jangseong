@@ -1,3 +1,4 @@
+import { bundledHolidayYear } from '../holidays-shared.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHandler, policy, validate, rowValues, HEADERS, SUCCESS, ticket } from '../server/booking.js';
@@ -7,7 +8,7 @@ const env = { GOOGLE_SERVICE_ACCOUNT_JSON: 'test-only', GOOGLE_SHEETS_ID: 'test-
 const valid = () => ({ ...ticket(env), name: '[테스트] 접수 확인', phone: '010-0000-0000', car: '=1+1', year: '', service: '엔진오일과 기본점검', date: '2026-10-01', symptom: '테스트 문의입니다.', agree: true, policyVersion: policy(env).version });
 async function call(save, body = valid(), options = {}) {
   const res = { headers: {}, setHeader(k,v) { this.headers[k]=v; }, status(s) { this.code=s; return this; }, json(v) { this.body=v; return this; } };
-  await createHandler({ save, env: options.env || env })({ method: options.method || 'POST', headers: { origin: 'https://jangseong.vercel.app', 'content-type': 'application/json', ...options.headers }, body }, res);
+  await createHandler({ readHolidays: async year => bundledHolidayYear(year), readClosures: async () => [], save, env: options.env || env })({ method: options.method || 'POST', headers: { origin: 'https://jangseong.vercel.app', 'content-type': 'application/json', ...options.headers }, body }, res);
   return res;
 }
 test('success waits for confirmed persistence', async () => {
