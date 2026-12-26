@@ -1,3 +1,12 @@
+export const snowDayCareArticle = {
+  "category": "automotive-care",
+  "slug": "snow-day-car-care",
+  "title": "눈 오는 날, 내 차는 어떻게 관리할까요? 출발 전부터 주행 후까지",
+  "summary": "눈 제거와 와이퍼 결빙, 타이어 상태부터 눈길 주행 후 관리까지 핵심 점검 방법을 안내합니다.",
+  "thumbnail_url": "/board-images/snow-day-care.webp",
+  "content": "## 출발 전에는 시야부터 확보하세요\n\n유리와 사이드미러뿐 아니라 지붕·보닛·등화장치에 쌓인 눈도 부드러운 브러시로 제거해 주세요. 이동 경로의 도로 통제와 월동장비 필요 여부도 확인합니다.\n\n## 얼어붙은 와이퍼는 먼저 녹여주세요\n\n유리에 붙은 와이퍼를 억지로 들어 올리거나 작동하지 마세요. 성에 제거 기능으로 충분히 녹인 뒤 사용하고, 얼어 있는 유리에 뜨거운 물을 붓지 마세요.\n\n## 타이어와 월동장비를 확인하세요\n\n공기압은 타이어가 차가울 때 차량의 권장값으로 확인하고, 마모·손상 상태도 함께 살펴보세요. 체인은 차량 설명서에서 허용하는 종류와 장착 위치를 확인합니다. 눈길에서는 충분한 차간거리를 유지하고 급격한 조작을 피하세요.\n\n## 주행 후에는 바퀴 주변과 하부도 살펴보세요\n\n제설제 성분이 오래 남지 않도록 기온과 세차 환경을 고려해 세척하고 물기를 제거하세요. 바퀴 주변에 붙은 눈과 얼음을 세게 내려치지 말고, 간섭이나 이상 소음이 있다면 안전하게 정차해 확인하세요."
+};
+
 export const instrumentClusterCareArticle = {
   "category": "automotive-care",
   "slug": "instrument-cluster-replacement",
@@ -101,12 +110,12 @@ export const lpgCareArticle = {
   thumbnail_url: '/images/blog/lpg-fuel-filter/cover.webp',
 };
 
-export const linkedCareArticles = [instrumentClusterCareArticle, hybrid12vCareArticle, winterCarCheckArticle, ...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
+export const linkedCareArticles = [snowDayCareArticle, instrumentClusterCareArticle, hybrid12vCareArticle, winterCarCheckArticle, ...tireCareArticles, transmissionCareArticle, alignmentCareArticle, lpgCareArticle];
 
 export function withLocalCareArticles(posts = []) {
   const managedPosts = posts.filter(p => p.slug !== airconArticle.slug && !linkedCareArticles.some(article => article.slug === p.slug));
   const pressureIndex = managedPosts.findIndex(p => p.slug === 'tire-pressure');
   const insertAt = pressureIndex === -1 ? managedPosts.length : pressureIndex + 1;
   managedPosts.splice(insertAt, 0, ...linkedCareArticles);
-  return [instrumentClusterCareArticle, hybrid12vCareArticle, winterCarCheckArticle, airconArticle, ...managedPosts.filter(post => ![instrumentClusterCareArticle.slug, hybrid12vCareArticle.slug, winterCarCheckArticle.slug].includes(post.slug))];
+  return [snowDayCareArticle, instrumentClusterCareArticle, hybrid12vCareArticle, winterCarCheckArticle, airconArticle, ...managedPosts.filter(post => ![snowDayCareArticle.slug, instrumentClusterCareArticle.slug, hybrid12vCareArticle.slug, winterCarCheckArticle.slug].includes(post.slug))];
 }
