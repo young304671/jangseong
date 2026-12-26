@@ -60,10 +60,7 @@ export const wallStory = {
 };
 
 export function withLocalNews(posts) {
-  const existing = posts.some(post => post.slug === winterInspectionNews.slug);
-  const updated = posts.filter(post => post.slug !== wallStory.slug)
-    .map(post => post.slug === winterInspectionNews.slug ? winterInspectionNews : post);
-  if (!existing) updated.push(winterInspectionNews);
-  updated.splice(1, 0, wallStory);
-  return [newYearNews, emissionsNews, ...updated.filter(post => ![newYearNews.slug, emissionsNews.slug].includes(post.slug))];
+  const updated = posts.filter(post => ![winterInspectionNews.slug, wallStory.slug, newYearNews.slug, emissionsNews.slug].includes(post.slug));
+  updated.splice(Math.min(1, updated.length), 0, wallStory);
+  return [newYearNews, emissionsNews, ...updated];
 }
