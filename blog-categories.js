@@ -129,7 +129,7 @@ export function initBlogCategories() {
   layout.append(sidebar, list);
   const matches = (card, id) => {
     const service = id.startsWith('service:') ? serviceBlogTopics[id.slice(8)] : null;
-    if (service) return service[2].includes(card.dataset.blogCategory);
+    if (service) return service[2].includes(card.dataset.blogCategory) || (card.dataset.blogServices || '').split(/\s+/).includes(id.slice(8));
     const group = blogCategories.find(category => category.id === id);
     return id === 'all' || card.dataset.blogCategory === id ||
       !!group?.children?.some(([child]) => child === card.dataset.blogCategory);
