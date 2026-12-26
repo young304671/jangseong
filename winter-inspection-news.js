@@ -1,3 +1,12 @@
+export const newYearNews = {
+  "category": "news",
+  "slug": "new-year-hours-2027",
+  "title": "2027년 새해 휴무 및 정상영업 안내",
+  "summary": "1월 1일(금)부터 3일(일)까지 휴무이며, 1월 4일(월) 오전 8시 30분부터 정상영업합니다.",
+  "thumbnail_url": "/board-images/new-year-hours-2027.webp",
+  "content": "장성카센터 새해 영업 일정을 안내드립니다.\n\n## 1월 1일~3일 휴무\n\n1월 1일(금): 신정 휴무\n1월 2일(토): 임시휴무\n1월 3일(일): 정기휴무\n\n## 1월 4일(월) 정상영업\n\n오전 8시 30분부터 정상영업합니다. 방문과 정비 예약에 참고해 주세요.\n\n새해에도 필요한 정비와 꼼꼼한 점검으로 함께하겠습니다.\n\n새해 복 많이 받으세요."
+};
+
 import { emissionsNews } from './emissions-news.js';
 export const winterInspectionNews = {
   category: 'news',
@@ -56,5 +65,5 @@ export function withLocalNews(posts) {
     .map(post => post.slug === winterInspectionNews.slug ? winterInspectionNews : post);
   if (!existing) updated.push(winterInspectionNews);
   updated.splice(1, 0, wallStory);
-  return [emissionsNews, ...updated.filter(post => post.slug !== emissionsNews.slug)];
+  return [newYearNews, emissionsNews, ...updated.filter(post => ![newYearNews.slug, emissionsNews.slug].includes(post.slug))];
 }

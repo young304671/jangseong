@@ -1,3 +1,4 @@
+import { newYearNews } from './winter-inspection-news.js';
 import { snowDayCareArticle } from './local-care-articles.js';
 import { instrumentClusterCareArticle } from './local-care-articles.js';
 import { emissionsNews } from './emissions-news.js';
@@ -18,6 +19,7 @@ export const categories = {
 };
 export const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export function safeImage(value) {
+  if (value === newYearNews.thumbnail_url) return value;
   if (value === emissionsNews.thumbnail_url) return value;
   if (value === avanteHybridCase.thumbnail_url || avanteHybridCase.images.includes(value)) return value;
   if (value === k5LpgFilterCase.thumbnail_url || k5LpgFilterCase.images.includes(value)) return value;
