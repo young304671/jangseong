@@ -16,6 +16,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
+        antifreezeCoolant: resolve(import.meta.dirname, 'blog/antifreeze-coolant-guide/index.html'),
         snowDayCare: resolve(import.meta.dirname, 'blog/snow-day-car-care/index.html'),
         engineOilLevel: resolve(import.meta.dirname, 'blog/engine-oil-level-dipstick/index.html'),
         engineOilTypes: resolve(import.meta.dirname, 'blog/engine-oil-types-viscosity/index.html'),
